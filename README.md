@@ -56,9 +56,11 @@
 [Module 7 Part 2](Module7_part2.html)
 
 
-### 2030
+### 2030 / PSYC 212
 
 [PSYC 2030 M syllabus](PSYC2030_syl.pdf) 
+
+[Literature Review Resources for PSYC 212](Literature-Review-Resources.html)
 
 ### Slides
 
