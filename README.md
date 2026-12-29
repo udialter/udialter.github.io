@@ -25,7 +25,9 @@
 ### Shrinking Concerns Over Multiple Testing with Multilevel Modeling 
 [Dissertation Proposal: Illustrative Example Study 1](dissertation_proposal_illustrative_example_Study_1.html)
 
-### 3032
+### PSYC 405 DSQM
+
+[Start Here (with R)](01_Start_Here_Reintroduction_2_R_PSYC405.html)
 
 [course syllabus](Course-Syllabus.html)
 
