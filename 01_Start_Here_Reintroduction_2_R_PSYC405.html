@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="utf-8" />
+<meta name="generator" content="pandoc" />
+<meta http-equiv="X-UA-Compatible" content="IE=EDGE" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+<meta name="author" content="Dr. Udi Alter · Winter 2027 · AS06" />
+
+
+<title>PSYC DSQM | (Re?)introduction to R</title>
+
+<script>// Pandoc 2.9 adds attributes on both header and div. We remove the former (to
+// be compatible with the behavior of Pandoc < 2.8).
+document.addEventListener('DOMContentLoaded', function(e) {
+  var hs = document.querySelectorAll("div.section[class*='level'] > :first-child");
+  var i, h, a;
+  for (i = 0; i < hs.length; i++) {
+    h = hs[i];
+    if (!/^h[1-6]$/i.test(h.tagName)) continue;  // it should be a header h1-h6
+    a = h.attributes;
+    while (a.length > 0) h.removeAttribute(a[0].name);
+  }
+});
+</script>
+
+<style type="text/css">
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+span.underline{text-decoration: underline;}
+div.column{display: inline-block; vertical-align: top; width: 50%;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+</style>
+
+
+
+<style type="text/css">
+code {
+white-space: pre;
+}
+.sourceCode {
+overflow: visible;
+}
+</style>
+<style type="text/css" data-origin="pandoc">
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+</style>
+<script>
+// apply pandoc div.sourceCode style to pre.sourceCode instead
+(function() {
+  var sheets = document.styleSheets;
+  for (var i = 0; i < sheets.length; i++) {
+    if (sheets[i].ownerNode.dataset["origin"] !== "pandoc") continue;
+    try { var rules = sheets[i].cssRules; } catch (e) { continue; }
+    var j = 0;
+    while (j < rules.length) {
+      var rule = rules[j];
+      // check if there is a div.sourceCode rule
+      if (rule.type !== rule.STYLE_RULE || rule.selectorText !== "div.sourceCode") {
+        j++;
+        continue;
+      }
+      var style = rule.style.cssText;
+      // check if color or background-color is set
+      if (rule.style.color === '' && rule.style.backgroundColor === '') {
+        j++;
+        continue;
+      }
+      // replace div.sourceCode by a pre.sourceCode rule
+      sheets[i].deleteRule(j);
+      sheets[i].insertRule('pre.sourceCode{' + style + '}', j);
+    }
+  }
+})();
+</script>
+
+
+
+
+
+
+
+
+</head>
+
+<body>
+
+
+
+
+<h1 class="title toc-ignore">PSYC DSQM | (Re?)introduction to R</h1>
+<h3 class="subtitle">Start here · January 8–15, 2027</h3>
+<h4 class="author">Dr. Udi Alter · Winter 2027 · AS06</h4>
+
+
+<div id="TOC">
+<ul>
+<li><a href="#before-january-8" id="toc-before-january-8">Before January
+8</a></li>
+<li><a href="#what-kind-of-r-work-well-do-in-the-following-sessions" id="toc-what-kind-of-r-work-well-do-in-the-following-sessions">What kind
+of R work we’ll do in the following sessions</a></li>
+<li><a href="#lab-0-practice" id="toc-lab-0-practice">Lab 0
+(practice)</a></li>
+</ul>
+</div>
+
+<style type="text/css">
+html { color: #1a1a1a; background-color: #fdfdfd; }
+body {
+box-sizing: content-box;
+max-width: 900px;
+margin: 40px auto;
+padding: 0 24px;
+font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+font-size: 16px;
+color: #202b38;
+line-height: 1.55;
+background: #fff;
+hyphens: auto;
+overflow-wrap: break-word;
+text-rendering: optimizeLegibility;
+font-kerning: normal;
+}
+
+div.main-container {
+max-width: none !important;
+margin: 0 !important;
+padding: 0 !important;
+width: auto !important;
+}
+h1, h2, h3, h4, h5, h6 { margin-top: 1.4em; font-weight: bold; }
+h1 { color: #183d52; font-size: 2.1rem; line-height: 1.2; border-bottom: 3px solid #287d7d; padding-bottom: 12px; }
+h2 { color: #183d52; margin-top: 2rem; border-bottom: 1px solid #dce5e8; padding-bottom: 5px; }
+h3 { color: #27596a; }
+p { margin: 1em 0; }
+ol, ul { padding-left: 1.7em; margin-top: 1em; }
+li > ol, li > ul { margin-top: 0; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; margin: 16px 0; display: block; overflow-x: auto; font-variant-numeric: lining-nums tabular-nums; }
+th, td { text-align: left; border: 1px solid #d6dfe3; padding: 9px; vertical-align: top; }
+th { background: #e8f1f1; color: #183d52; }
+tr:nth-child(even) { background: #f7f9fa; }
+code { background: #f1f4f5; padding: 1px 3px; border-radius: 3px; font-family: Menlo, Monaco, Consolas, "Lucida Console", monospace; font-size: 85%; margin: 0; hyphens: manual; }
+pre { background: #f1f4f5; padding: 14px; overflow-x: auto; border: 0; border-left: 3px solid #287d7d; margin: 1em 0; border-radius: 0; }
+pre code { padding: 0; overflow: visible; overflow-wrap: normal; }
+.sourceCode { background-color: transparent; }
+a { color: #146b76; }
+a:visited { color: #1a1a1a; }
+img { max-width: 100%; }
+@media print { body { margin: 0; max-width: none; font-size: 10pt; } h2, h3 { break-after: avoid; } tr { break-inside: avoid; } }
+</style>
+<p>These introductory activities will help you get comfortable working
+with R and RStudio. No prior R experience is assumed. By the end of the
+workshop/(Re)introduction, you should be able to explore a data frame,
+make a simple plot and create a reproducible report.</p>
+<div id="before-january-8" class="section level2">
+<h2>Before January 8</h2>
+<ol style="list-style-type: decimal">
+<li>Download and install <a href="https://cran.r-project.org/">R</a>.
+Install it first.</li>
+<li>Download and install <a href="https://posit.co/download/rstudio-desktop/">RStudio
+Desktop</a>.</li>
+<li>Open RStudio and run the following <strong>once in the
+Console</strong> (not in an R Markdown code chunk):</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">&quot;carData&quot;</span>, <span class="st">&quot;ggplot2&quot;</span>, <span class="st">&quot;rmarkdown&quot;</span>, <span class="st">&quot;knitr&quot;</span>))</span></code></pre></div>
+<p>When installation finishes, run the following checks:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a><span class="dv">1</span> <span class="sc">+</span> <span class="dv">2</span></span>
+<span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a><span class="fu">data</span>(<span class="st">&quot;Salaries&quot;</span>, <span class="at">package =</span> <span class="st">&quot;carData&quot;</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a><span class="fu">dim</span>(Salaries)</span>
+<span id="cb2-4"><a href="#cb2-4" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span></code></pre></div>
+<p>If you see an error, note its exact wording and bring it to class. Do
+not worry if you are unable to finish installing everything on your
+own.</p>
+<ol start="4" style="list-style-type: decimal">
+<li>Download <strong>02_R_Workshop.R</strong> and
+<strong>03_Lab_0.Rmd</strong> from meskanas</li>
+<li>Create a new folder for these activities. In RStudio, choose File →
+New Project → Existing Directory and select that folder. Save the two
+downloaded files in the project folder. Open the project when working on
+these activities.</li>
+</ol>
+<p>Bring a laptop and charger. If you do not have suitable computer
+access, let me know ASAP please.</p>
+</div>
+<div id="what-kind-of-r-work-well-do-in-the-following-sessions" class="section level2">
+<h2>What kind of R work we’ll do in the following sessions</h2>
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Date</th>
+<th>Activity</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Jan 8</td>
+<td>WIL introduction and R basics</td>
+</tr>
+<tr class="even">
+<td>Jan 13</td>
+<td>Community partner introductions; extra R practice only if time
+permits</td>
+</tr>
+<tr class="odd">
+<td>Jan 15</td>
+<td>R Markdown, visualization and independent Lab 0</td>
+</tr>
+</tbody>
+</table>
+<p>In class, open the workshop script. Run one line or a selected block
+at a time (Ctrl+Enter on Windows/Linux or Cmd+Enter on macOS). Tasks
+labeled <strong>Core</strong> are the priority; optional extensions are
+for additional practice. But, don’t feel that you must finish every
+extension!</p>
+<p>Our teaching dataset is <code>Salaries</code> from the
+<code>carData</code> package, containing academic salary, rank,
+discipline, years since PhD, years of service, and sex. Use the
+dataset’s help page to understand the variables before analyzing
+them.</p>
+</div>
+<div id="lab-0-practice" class="section level2">
+<h2>Lab 0 (practice)</h2>
+<p>Open the Lab 0 R Markdown file in RStudio, personalize the header,
+complete the required chunks and short written answers, then click
+<strong>Knit</strong> to create an HTML report.</p>
+<p>Submit the HTML or PDF file on meskansa under <strong>Lab 0 — [YOUR
+NAME]</strong> by Sunday, January 17 at 11:59 PM. This exercise is
+ungraded and is not one of your five graded labs. It’s for
+participation. Keep your Rmd source file in case you need help.</p>
+<p><strong>Quick references</strong></p>
+<ul>
+<li><code>&lt;-</code> saves a value to an object.</li>
+<li><code>#</code> starts a comment.</li>
+<li><code>?</code> opens help, e.g., <code>?mean</code>.</li>
+<li><code>dim()</code>, <code>names()</code>, <code>head()</code>,
+<code>str()</code> describe data objects.</li>
+<li><code>$</code> selects a named column, e.g.,
+<code>salaries$salary</code>.</li>
+<li><code>mean()</code>, <code>sd()</code> calculate summaries.</li>
+<li><code>library()</code> loads an installed package;
+<code>install.packages(&quot;PACKAGE NAME&quot;)</code> installs one.</li>
+<li><strong>MAKE SURE TO REMOVE ANY</strong>
+<code>install.packages(...)</code> <strong>code before rendering any
+.RMD file!!!!!!!!</strong></li>
+</ul>
+<p>More resources: <a href="https://udialter.github.io/Class-1-html.html">Week 1 R Basics</a>,
+<a href="https://udialter.github.io/Week-2-Notes-HTML.html">Week 2
+Descriptive Statistics and Data Manipulation</a>, and <a href="https://udialter.github.io/ggplot2-live.html">Week 4 ggplot2</a>.
+Older installation screenshots may differ from current software.</p>
+<p>Make sure you follow the course AI policy on meskansa. Feel free to
+use this workshop, R help, and any resource under the R Stuff →
+Resources subsection on meskanas to practice independently; ask Udi if
+you are unsure of anything.</p>
+</div>
+
+
+
+<!-- code folding -->
+
+
+<!-- dynamically load mathjax for compatibility with self-contained -->
+<script>
+  (function () {
+    var script = document.createElement("script");
+    script.type = "text/javascript";
+    script.src  = "https://mathjax.rstudio.com/latest/MathJax.js?config=TeX-AMS-MML_HTMLorMML";
+    document.getElementsByTagName("head")[0].appendChild(script);
+  })();
+</script>
+
+</body>
+</html>
